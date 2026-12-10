@@ -1,0 +1,4 @@
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./tenant-first.html";
+@import "./styles.css" layer(components);
