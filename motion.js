@@ -9,3 +9,41 @@ if (diagram && !reducedMotion.matches && typeof diagram.animate === "function") 
     );
   });
 }
+
+const glow = document.querySelector(".pointer-glow");
+const canTrackPointer = window.matchMedia(
+  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+);
+
+if (glow) {
+  let frame = null;
+  let x = 0;
+  let y = 0;
+
+  function hideGlow() {
+    glow.classList.remove("is-active");
+    if (frame !== null) {
+      window.cancelAnimationFrame(frame);
+      frame = null;
+    }
+  }
+
+  window.addEventListener("pointermove", (event) => {
+    if (!canTrackPointer.matches || event.pointerType !== "mouse") return;
+
+    x = event.clientX;
+    y = event.clientY;
+    if (frame !== null) return;
+
+    frame = window.requestAnimationFrame(() => {
+      glow.style.setProperty("--glow-x", x + "px");
+      glow.style.setProperty("--glow-y", y + "px");
+      glow.classList.add("is-active");
+      frame = null;
+    });
+  }, { passive: true });
+
+  document.documentElement.addEventListener("pointerleave", hideGlow);
+  window.addEventListener("blur", hideGlow);
+  canTrackPointer.addEventListener("change", hideGlow);
+}

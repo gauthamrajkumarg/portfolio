@@ -10,10 +10,11 @@
 <script src="motion.js" defer></script>
 </head>
 <body>
+<div class="pointer-glow" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><nav class="shell flex items-center justify-between" aria-label="Main navigation">
 <a class="brand" href="./">GR<span>.</span><span class="sr-only"> Gautham Rajkumar</span></a>
-<div class="nav-links flex items-center"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<div class="nav-links flex items-center"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
 </nav></header>
 <main id="main" class="shell">
 <section class="hero grid items-center" aria-labelledby="intro">
@@ -36,10 +37,88 @@
 <div><p class="eyebrow">FPT Software · Logipad client engagement</p><h3>Tenant-first<br>microservices</h3><p>Modernizing airline briefing and integration workflows with event-driven services while keeping existing .NET adapters running during the transition.</p><span class="read">Read case study <span aria-hidden="true">↗</span></span></div>
 <div class="feature-aside"><strong>5</strong><span>Airline tenants</span><ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>NestJS</li><li>Kafka</li></ul></div></a>
 <div class="work-grid grid">
-<article class="card"><p class="eyebrow">FPT Software · Client engagement</p><h3>Total Synergy</h3><p>Built .NET APIs and React features for project planning and fee calculations, and migrated AngularJS components to React.</p></article>
-<article class="card"><p class="eyebrow">FPT Software · Client engagement</p><h3>HIP Smart Detection</h3><p>Built APIs, React features and embedded Power BI reports for a safety and operational risk monitoring platform.</p></article>
-<article class="card"><p class="eyebrow">Independent project</p><h3>Expense Tracker</h3><p>A personal finance app built with ASP.NET Core, MongoDB, React and Tailwind CSS.</p><a class="read" href="https://github.com/gauthamrajkumarg/expense-tracker">View source <span aria-hidden="true">↗</span></a></article>
+<article class="card"><p class="eyebrow">FPT Software · Client engagement</p><h3>Total Synergy</h3><p>Built .NET APIs and React features for project planning and fee calculations, and migrated AngularJS components to React. I also contributed Playwright tests and investigated production performance in an Nx monorepo.</p></article>
+<article class="card"><p class="eyebrow">FPT Software · Client engagement</p><h3>HIP Smart Detection</h3><p>Built APIs, React features and embedded Power BI reports for a safety and operational risk monitoring platform. I supported Azure services and helped resolve production issues.</p></article>
+<article class="card"><p class="eyebrow">Independent project</p><h3>Expense Tracker</h3><p>A personal finance app built with ASP.NET Core, MongoDB, React and Tailwind CSS. I defined the API contracts and implemented authentication and automated checks.</p><a class="read" href="https://github.com/gauthamrajkumarg/expense-tracker">View source <span aria-hidden="true">↗</span></a></article>
 </div></section>
+<section class="section profile grid" id="about" aria-labelledby="about-title">
+<div><p class="eyebrow">About me</p><h2 id="about-title">From system design to production.</h2></div>
+<div><p>I’m a Senior Software Engineer at FPT Software. On Logipad, I lead microservices and integration work for aviation workflows, from designing how services exchange events to implementing and delivering them.</p>
+<p>Before FPT, I led integration and consulting work at SS&amp;C Advent. I enjoy projects where I can work through the design with the team, build the critical parts, and help engineers carry the work through to production.</p></div>
+</section>
+<section class="section" id="skills" aria-labelledby="skills-title">
+<p class="eyebrow">Technical toolkit</p>
+<h2 id="skills-title">Skills</h2>
+<div class="skills-grid grid">
+<article class="card skill-group">
+<h3>Architecture &amp; integration</h3>
+<ul class="skill-pills">
+<li>System design</li>
+<li>Microservices</li>
+<li>Distributed systems</li>
+<li>Event-driven architecture</li>
+<li>Multi-tenant architecture</li>
+<li>Enterprise integration</li>
+</ul>
+</article>
+<article class="card skill-group">
+<h3>Backend &amp; APIs</h3>
+<ul class="skill-pills">
+<li>C#</li>
+<li>ASP.NET Core</li>
+<li>EF Core</li>
+<li>TypeScript</li>
+<li>Node.js</li>
+<li>NestJS</li>
+<li>REST APIs</li>
+<li>GraphQL</li>
+</ul>
+</article>
+<article class="card skill-group">
+<h3>Messaging &amp; data</h3>
+<ul class="skill-pills">
+<li>Apache Kafka</li>
+<li>Azure Event Hubs</li>
+<li>SQL Server</li>
+<li>PostgreSQL</li>
+<li>MongoDB</li>
+</ul>
+</article>
+<article class="card skill-group">
+<h3>Cloud &amp; delivery</h3>
+<ul class="skill-pills">
+<li>Azure</li>
+<li>Kubernetes</li>
+<li>Helm</li>
+<li>Docker</li>
+<li>Argo CD</li>
+<li>Azure DevOps</li>
+<li>GitHub Actions</li>
+</ul>
+</article>
+<article class="card skill-group">
+<h3>Frontend &amp; reporting</h3>
+<ul class="skill-pills">
+<li>React</li>
+<li>Angular</li>
+<li>Vue.js</li>
+<li>Tailwind CSS</li>
+<li>Power BI</li>
+</ul>
+</article>
+<article class="card skill-group">
+<h3>Testing &amp; leadership</h3>
+<ul class="skill-pills">
+<li>xUnit</li>
+<li>Jest</li>
+<li>Playwright</li>
+<li>Integration testing</li>
+<li>Code review</li>
+<li>Mentoring</li>
+</ul>
+</article>
+</div>
+</section>
 <section class="section experience grid" id="experience" aria-labelledby="experience-title"><div><p class="eyebrow">Career</p><h2 id="experience-title">Experience</h2><p>11+ years across aviation, financial services and enterprise SaaS.</p></div>
 <ul class="timeline"><li><strong>FPT Software</strong><span>Senior Software Engineer · 2021–Present</span></li><li><strong>SS&amp;C Advent</strong><span>Team Lead, Integration and Consulting · 2019–2021</span></li><li><strong>Emirates NBD</strong><span>Consultant, Advent Support · 2019</span></li><li><strong>Globacom Technologies</strong><span>Software Developer to Team Lead · 2015–2019</span></li></ul></section>
 <section class="section contact" id="contact" aria-labelledby="contact-title"><p class="eyebrow">Contact</p><h2 id="contact-title">Let’s talk engineering.</h2><p>Based in Vietnam and open to international relocation with employer sponsorship.</p><a class="button primary" href="https://www.linkedin.com/in/gauthamrajkumarg/">Connect on LinkedIn <span aria-hidden="true">↗</span></a></section>

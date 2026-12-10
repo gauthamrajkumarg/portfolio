@@ -67,3 +67,73 @@ a.read:hover,.feature:hover .read{text-decoration:underline;text-underline-offse
 @media(max-width:760px){.hero,.experience{grid-template-columns:1fr}.hero{min-height:0;padding-block:3rem}.work-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.feature{grid-template-columns:1fr}.feature-aside{border-left:0;border-top:1px solid var(--line);padding:1rem 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.profile {
+  grid-template-columns: 1fr 1.25fr;
+  align-items: start;
+  gap: 2rem;
+}
+.profile p + p { margin-top: 1rem; }
+.skills-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+.skill-group h3 { font-size: 1.18rem; letter-spacing: -.025em; }
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .48rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.skill-pills li {
+  border: 1px solid #33444b;
+  border-radius: 999px;
+  background: #151f27;
+  padding: .3rem .65rem;
+  color: #d4e1eb;
+  font: .76rem/1.45 var(--mono);
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .skill-pills li:hover {
+    border-color: #568d77;
+    background: #1a312c;
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+}
+.pointer-glow { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body { isolation: isolate; }
+  .pointer-glow {
+    display: block;
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: min(68vw, 45rem);
+    aspect-ratio: 1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle, #79f6c52b 0%, #62cdb315 26%, transparent 68%);
+    transform: translate3d(var(--glow-x, 0px), var(--glow-y, 0px), 0) translate(-50%, -50%);
+    transition: opacity .35s ease;
+  }
+  .pointer-glow.is-active { opacity: 1; }
+}
+@media (max-width: 900px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .profile { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media (max-width: 540px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: clamp(.5rem, 2vw, .85rem); font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-pills li:hover { transform: none; }
+}
