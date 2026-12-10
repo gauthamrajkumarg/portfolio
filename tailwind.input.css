@@ -2,3 +2,5 @@
 @source "./index.html";
 @source "./tenant-first.html";
 @import "./styles.css" layer(components);
+
+@source "./architecture.html";

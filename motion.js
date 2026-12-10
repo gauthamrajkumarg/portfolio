@@ -28,8 +28,9 @@ if (glow) {
     }
   }
 
-  window.addEventListener("pointermove", (event) => {
-    if (!canTrackPointer.matches || event.pointerType !== "mouse") return;
+  const moveEvent = "PointerEvent" in window ? "pointermove" : "mousemove";
+  window.addEventListener(moveEvent, (event) => {
+    if (!canTrackPointer.matches || (event.pointerType && event.pointerType !== "mouse")) return;
 
     x = event.clientX;
     y = event.clientY;
@@ -45,5 +46,9 @@ if (glow) {
 
   document.documentElement.addEventListener("pointerleave", hideGlow);
   window.addEventListener("blur", hideGlow);
-  canTrackPointer.addEventListener("change", hideGlow);
+  if (typeof canTrackPointer.addEventListener === "function") {
+    canTrackPointer.addEventListener("change", hideGlow);
+  } else if (typeof canTrackPointer.addListener === "function") {
+    canTrackPointer.addListener(hideGlow);
+  }
 }

@@ -111,11 +111,11 @@ a.read:hover,.feature:hover .read{text-decoration:underline;text-underline-offse
   .pointer-glow {
     display: block;
     position: fixed;
-    z-index: -1;
+    z-index: 0;
     top: 0;
     left: 0;
     width: min(68vw, 45rem);
-    aspect-ratio: 1;
+    height: min(68vw, 45rem);
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(circle, #79f6c52b 0%, #62cdb315 26%, transparent 68%);
@@ -136,4 +136,21 @@ a.read:hover,.feature:hover .read{text-decoration:underline;text-underline-offse
 }
 @media (prefers-reduced-motion: reduce) {
   .skill-pills li:hover { transform: none; }
+}
+
+.reference-link {
+  display: block;
+  margin-top: .75rem;
+  transition: border-color .2s;
+}
+.reference-link:hover { border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pointer-glow ~ .site-header,
+  .pointer-glow ~ main,
+  .pointer-glow ~ .footer { position: relative; }
+}
+@media (max-width: 540px) {
+  .site-header nav { flex-wrap: wrap; gap: .45rem .75rem; }
+  .nav-links { flex-wrap: wrap; }
+  .case h1 { overflow-wrap: break-word; }
 }
