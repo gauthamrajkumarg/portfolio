@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0e13">
 <meta name="description" content="An independent reference design for tenant policy, reusable workflows, and event-driven microservices.">
 <title>Tenant-first event-driven microservices | Gautham Rajkumar</title>
-<link rel="stylesheet" href="styles.css?v=architecture">
+<link rel="stylesheet" href="styles.css?v=case-visual">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -14,21 +14,88 @@
 <a class="brand" href="./">GR<span>.</span><span class="sr-only"> Gautham Rajkumar</span></a>
 <div class="nav-links flex items-center"><a href="./#work">Work</a><a href="./#skills">Skills</a><a href="./#experience">Experience</a><a href="./#contact">Contact</a></div>
 </nav></header>
-<main id="main" class="shell"><article class="case">
+<main id="main" class="shell"><article class="case case-visual">
 <a class="read" href="./#work">&larr; Selected work</a>
 <p class="eyebrow">Independent reference design</p>
 <h1>Tenant-first event-driven microservices<span>.</span></h1>
 <p class="intro">A conceptual architecture for a fictional platform that shares a processing lifecycle across organizations, with each tenant able to define its own validation, routing and notification policies.</p>
-<div class="actions"><a class="button primary" href="tenant-first-reference.pdf" download>Download the original PDF</a></div>
-<section><h2>1. Design brief</h2><p>Copying services for every tenant variation compounds maintenance and release work. The proposed design separates technical capabilities, shared workflow orchestration and tenant policy. The application composes those pieces and can deploy them independently when isolation or release cadence warrants it.</p></section>
-<section><h2>2. Code ownership</h2><ul class="decision-list"><li><strong>Application composition</strong> selects the policy adapter and wires the transport and runtime.</li><li><strong>Workflow core</strong> coordinates common processing steps and defines policy interfaces.</li><li><strong>Policy adapters</strong> implement tenant-specific decisions behind those interfaces.</li><li><strong>Technical libraries</strong> provide reusable messaging, HTTP and serialization primitives.</li></ul></section>
-<section><h2>3. Deployment boundaries</h2><p>Shared stateless utilities reduce operating overhead and require fair resource allocation and explicit tenant authorization. Dedicated workflow deployments allow independent scaling and rollout, with additional infrastructure and monitoring costs. Choose based on isolation needs, resource contention, change frequency and team capacity. Enforce tenant identity, authorization, secret isolation and data access in either model.</p></section>
-<section><h2>4. Events and HTTP</h2><p>Use Kafka for workflow events and HTTP for interactions that need an immediate response. A generic <code>work.requested</code> event carries an event ID, tenant reference, schema version and work reference. Consumers validate the envelope and fetch only authorized data. Kafka introduces duplicate delivery and eventual consistency, while HTTP introduces timeout and availability dependencies.</p></section>
-<section><h2>5. Workflow execution</h2><ol class="decision-list"><li>Validate the event envelope and tenant context.</li><li>Resolve the authorized tenant policy.</li><li>Run the shared workflow using policy decisions.</li><li>Record the outcome and durable processing identity.</li><li>Publish the outcome or call a permitted downstream endpoint.</li></ol><p>A transactional outbox is an option when state changes and event publication must be coordinated.</p></section>
-<section><h2>6. Runtime operations</h2><p>Package independently released applications as versioned Kubernetes workloads deployed with Helm. Validate configuration at startup, use managed secrets and workload identity, and verify health and readiness during rollout. Keep schemas compatible and plan separate recovery for published events or irreversible data changes.</p></section>
-<section><h2>7. Reliability and verification</h2><p>Scope durable idempotency to the tenant and business operation. Record the outcome and deduplication marker atomically where possible, and propagate idempotency keys downstream. Retry transient failures with bounded backoff. Assign ownership for dead-letter alerts and controlled replay.</p><p>Track correlation IDs, lag, duration, error rates and dead-letter volume while keeping sensitive payloads out of logs. Test duplicate and out-of-order delivery, dependency outages, restart recovery, and cross-tenant authorization failures.</p></section>
-<section><h2>8. Trade-offs and next steps</h2><p>Shared workflow code saves duplication and can become a coordination bottleneck. Dedicated deployments buy release autonomy at higher operational cost. Events improve decoupling and make consistency harder to reason about. External configuration helps deployment flexibility and adds complexity as toggles multiply.</p><p>Prototype a single workflow, swap policy implementations, test fault recovery, and compare operational overhead for shared and dedicated runtimes before scaling.</p></section>
+<div class="actions"><a class="button primary" href="tenant-first-reference.pdf" download>Download case study PDF <span aria-hidden="true">&darr;</span></a></div>
+<nav class="case-outline" aria-label="Case study sections">
+  <ul><li><a href="#design-brief">Design brief</a></li><li><a href="#code-ownership">Code ownership</a></li><li><a href="#deployment">Deployment</a></li><li><a href="#communication">Communication</a></li><li><a href="#execution">Execution</a></li><li><a href="#operations">Operations</a></li><li><a href="#reliability">Reliability</a></li><li><a href="#trade-offs">Trade-offs</a></li></ul>
+</nav>
+<section id="design-brief"><h2>1. Design brief</h2><p>Copying services for every tenant variation compounds maintenance and release work. The proposed design separates technical capabilities, shared workflow orchestration and tenant policy. The application composes those pieces and can deploy them independently when isolation or release cadence warrants it.</p>
+<div class="case-comparison grid"><div class="card"><h3>Reuse</h3><p>Keep shared workflow behavior in a single implementation.</p></div><div class="card"><h3>Isolation</h3><p>Localize policy changes and limit operational impact.</p></div><div class="card"><h3>Autonomy</h3><p>Release applications independently where justified.</p></div></div>
+</section>
+<section id="code-ownership"><h2>2. Code ownership</h2>
+<figure class="case-flow ownership" data-flow>
+  <figcaption>How the application composes tenant behavior</figcaption>
+  <div class="ownership-root"><strong>Application composition</strong><span>Wires the runtime and supplies the policy implementation</span></div>
+  <ul class="ownership-branches">
+    <li><strong>Workflow core</strong><span>Orchestrates common steps through policy interfaces</span></li>
+    <li><strong>Tenant policy adapter</strong><span>Implements authorized validation and routing rules</span></li>
+    <li><strong>Technical libraries</strong><span>Provide messaging, HTTP and serialization capabilities</span></li>
+  </ul>
+</figure>
+<p>The workflow core depends on policy interfaces. The application supplies concrete adapters, while the technical libraries stay free of tenant business rules.</p>
+</section>
+<section id="deployment"><h2>3. Deployment boundaries</h2><p>Shared stateless utilities reduce operating overhead and require fair resource allocation and explicit tenant authorization. Dedicated workflow deployments allow independent scaling and rollout, with additional infrastructure and monitoring costs. Choose based on isolation needs, resource contention, change frequency and team capacity. Enforce tenant identity, authorization, secret isolation and data access in either model.</p>
+<div class="case-comparison grid"><div class="card"><h3>Shared utility runtime</h3><p>Share stateless capabilities where tenant authorization and resource allocation can be enforced.</p></div><div class="card"><h3>Dedicated workflow runtime</h3><p>Separate an application instance when a tenant needs independent scaling, policy or rollout.</p></div></div>
+</section>
+<section id="communication"><h2>4. Events and HTTP</h2><p>Use Kafka for workflow events and HTTP for interactions that need an immediate response.</p>
+<figure class="case-flow" data-flow>
+  <figcaption>Asynchronous lifecycle events</figcaption>
+  <ol style="--steps: 3">
+    <li><strong>Producer</strong><span>Publishes the event</span></li>
+    <li><strong>Kafka</strong><span>Retains the event stream</span></li>
+    <li><strong>Consumer</strong><span>Validates and processes the event</span></li>
+  </ol>
+</figure>
+<figure class="case-flow" data-flow>
+  <figcaption>Synchronous request and response</figcaption>
+  <ol style="--steps: 2">
+    <li><strong>Workflow runtime</strong><span>Calls the endpoint and waits</span></li>
+    <li><strong>Technical endpoint</strong><span>Returns a response or error</span></li>
+  </ol>
+</figure>
+<p>A generic <code>work.requested</code> event carries an event ID, tenant reference, schema version and work reference. Consumers validate the envelope and fetch only authorized data. Kafka introduces duplicate delivery and eventual consistency, while HTTP introduces timeout and availability dependencies.</p></section>
+<section id="execution"><h2>5. Workflow execution</h2><figure class="case-flow" data-flow>
+  <figcaption>Work item processing</figcaption>
+  <ol style="--steps: 5">
+    <li><strong>Receive</strong><span>Validate the envelope and tenant context</span></li>
+    <li><strong>Resolve policy</strong><span>Select the authorized adapter</span></li>
+    <li><strong>Orchestrate</strong><span>Run the common workflow</span></li>
+    <li><strong>Persist outcome</strong><span>Record the result and processing ID</span></li>
+    <li><strong>Notify</strong><span>Publish the result or call an endpoint</span></li>
+  </ol>
+</figure><p>A transactional outbox is an option when state changes and event publication must be coordinated.</p></section>
+<section id="operations"><h2>6. Runtime operations</h2><p>Package independently released applications as versioned Kubernetes workloads deployed with Helm. Validate configuration at startup, use managed secrets and workload identity, and verify health and readiness during rollout. Keep schemas compatible and plan separate recovery for published events or irreversible data changes.</p>
+<figure class="case-flow" data-flow>
+  <figcaption>Deployment lifecycle</figcaption>
+  <ol style="--steps: 4">
+    <li><strong>Build</strong><span>Version the artifact</span></li>
+    <li><strong>Deploy</strong><span>Release with Helm</span></li>
+    <li><strong>Verify</strong><span>Check health and metrics</span></li>
+    <li><strong>Recover</strong><span>Roll back where safe</span></li>
+  </ol>
+</figure>
+</section>
+<section id="reliability"><h2>7. Reliability and verification</h2><p>Scope durable idempotency to the tenant and business operation. Record the outcome and deduplication marker atomically where possible, and propagate idempotency keys downstream. Retry transient failures with bounded backoff. Assign ownership for dead-letter alerts and controlled replay.</p><p>Track correlation IDs, lag, duration, error rates and dead-letter volume while keeping sensitive payloads out of logs. Test duplicate and out-of-order delivery, dependency outages, restart recovery, and cross-tenant authorization failures.</p></section>
+<section id="trade-offs"><h2>8. Trade-offs and next steps</h2><p>Shared workflow code saves duplication and can become a coordination bottleneck. Dedicated deployments buy release autonomy at higher operational cost. Events improve decoupling and make consistency harder to reason about. External configuration helps deployment flexibility and adds complexity as toggles multiply.</p><p>Prototype a single workflow, swap policy implementations, test fault recovery, and compare operational overhead for shared and dedicated runtimes before scaling.</p></section>
+<div class="case-download"><a class="button primary" href="tenant-first-reference.pdf" download>Download case study PDF <span aria-hidden="true">&darr;</span></a></div>
 </article></main>
 <footer class="shell footer">Gautham Rajkumar <a href="./#contact">Contact &nearr;</a></footer>
+<script>
+  if ("IntersectionObserver" in window &&
+      window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const revealFlows = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("flow-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll("[data-flow]").forEach((flow) => revealFlows.observe(flow));
+  }
+</script>
 </body>
 </html>
